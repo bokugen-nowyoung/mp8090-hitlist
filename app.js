@@ -76,7 +76,8 @@ const RANKING_SEARCH_ARTIST_ALIAS_GROUPS = [
   ['CHAGE and ASKA', 'CHAGE&ASKA', 'CHAGE&ASUKA', 'チャゲ&飛鳥'],
   ['UNICORN', 'ユニコーン'],
   ['松任谷由実', '荒井由実'],
-  ['REBECCA', 'レベッカ']
+  ['REBECCA', 'レベッカ'],
+  ['BLACK BISCUITS', 'ブラックビスケッツ']
 ];
 const rankingSearchArtistAliasTermsByQuery = (() => {
   const map = new Map();
@@ -95,9 +96,18 @@ function resolveRankingSearchArtistTerms(query) {
 
 function rankingSearchEntryMatches(entry, query, artistTerms, decade) {
   const decadeMatches = decade === 'all' || Math.floor(entry.year / 10) * 10 === Number(decade);
-  const keywordMatches = entry.normalizedTitle.includes(query)
+  const keywordMatches = Boolean(findRankingSearchTitleHighlightTerm(entry, query))
     || artistTerms.some(term => entry.normalizedArtist.includes(term));
   return decadeMatches && keywordMatches;
+}
+
+function findRankingSearchTitleHighlightTerm(entry, query) {
+  if (!query) return '';
+  if (entry.normalizedTitle.includes(query)) return query;
+  const titles = ['Timing', 'タイミング', 'タイミング 〜Timing〜'].map(normalizeSearchText);
+  const artists = ['BLACK BISCUITS', 'ブラックビスケッツ'].map(normalizeSearchText);
+  return titles.includes(query) && titles.includes(entry.normalizedTitle)
+    && artists.includes(entry.normalizedArtist) ? entry.normalizedTitle : '';
 }
 
 function findRankingSearchArtistHighlightTerm(entry, artistTerms) {
@@ -222,11 +232,12 @@ function buildSearchRows(entries, query, artistTerms) {
 
   return entries.map(entry => {
     const artistHighlightTerm = findRankingSearchArtistHighlightTerm(entry, artistTerms);
+    const titleHighlightTerm = findRankingSearchTitleHighlightTerm(entry, query);
     return (
       '<tr>' +
         `<td class="col-search-year">${esc(entry.year)}年</td>` +
         `<td class="col-search-rank">${esc(entry.rank)}位</td>` +
-        `<td class="col-search-title">${entry.normalizedTitle.includes(query) ? renderHighlightedText(entry.title, query) : esc(entry.title)}</td>` +
+        `<td class="col-search-title">${titleHighlightTerm ? renderHighlightedText(entry.title, titleHighlightTerm) : esc(entry.title)}</td>` +
         `<td class="col-search-artist">${artistHighlightTerm ? renderHighlightedText(entry.artist, artistHighlightTerm) : esc(entry.artist)}</td>` +
       '</tr>'
     );
