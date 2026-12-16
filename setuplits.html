@@ -155,6 +155,7 @@
       letter-spacing: 0.04em;
     }
     .search-field input,
+    .search-field select,
     .search-puy-row select {
       background: var(--bg-nav-btn);
       color: #EADFC8;
@@ -1351,6 +1352,14 @@
             <label class="search-field">
               <span class="search-label">曲名</span>
               <input type="text" id="searchTitle" placeholder="例：負けないで">
+            </label>
+            <label class="search-field">
+              <span class="search-label">曲の枠</span>
+              <select id="searchSlot">
+                <option value="">すべて</option>
+                <option value="特集枠">特集枠</option>
+                <option value="洋楽枠">洋楽枠</option>
+              </select>
             </label>
             <label class="search-field">
               <span class="search-label">放送回（#）</span>
@@ -2781,6 +2790,7 @@
         '</tr></thead>';
       const tbody = document.createElement('tbody');
       const artistTerms = getArtistHighlightTerms(highlight);
+      const slotMatches = highlight?.slot ? new Set(getMatchingTracks(ep, highlight)) : null;
       tracks.forEach((t, trackIndex) => {
         const tr = document.createElement('tr');
         let noteCls = '';
@@ -2790,8 +2800,9 @@
         const noteBadge = t.note
           ? `<span class="note-badge ${noteCls}">${escHtml(t.note)}</span>`
           : '';
-        const titleHtml = highlightText(t.title, getTitleHighlightTerms(t, highlight));
-        const artistHtml = artistTerms.length ? highlightText(t.artist, artistTerms) : escHtml(t.artist);
+        const highlightTrack = !slotMatches || slotMatches.has(t);
+        const titleHtml = highlightTrack ? highlightText(t.title, getTitleHighlightTerms(t, highlight)) : escHtml(t.title);
+        const artistHtml = highlightTrack && artistTerms.length ? highlightText(t.artist, artistTerms) : escHtml(t.artist);
         const debutBadge = isDebutTrack(ep, t)
           ? '<span class="debut-badge">初登場</span>'
           : '';
@@ -2925,6 +2936,7 @@
     const searchPanelBody   = document.getElementById('searchPanelBody');
     const searchArtist      = document.getElementById('searchArtist');
     const searchTitleInput  = document.getElementById('searchTitle');
+    const searchSlot        = document.getElementById('searchSlot');
     const searchEpNo        = document.getElementById('searchEpNo');
     const searchAirDate     = document.getElementById('searchAirDate');
     const searchFeature     = document.getElementById('searchFeature');
@@ -3000,11 +3012,11 @@
         freeArtistTerms
       } = c._compiled;
 
-      if (artistTerms.length > 0) {
+      if (!c.slot && artistTerms.length > 0) {
         const ok = tracks.some(t => artistMatchesSearchTerms(t.artist, artistTerms));
         if (!ok) return false;
       }
-      if (titleTerm) {
+      if (!c.slot && titleTerm) {
         const ok = tracks.some(t => resolveTrackTitleSearchTerm(t, titleTerm));
         if (!ok) return false;
       }
@@ -3023,6 +3035,7 @@
       if (c.puyMulti.length > 0) {
         if (!c.puyMulti.includes(ep.puy_year)) return false;
       }
+      if (c.slot) return getMatchingTracks(ep, c).length > 0;
       if (freeTerm) {
         const inTracks = tracks.some(t =>
           resolveTrackTitleSearchTerm(t, freeTerm) ||
@@ -3038,6 +3051,7 @@
       return {
         artist:    searchArtist.value.trim(),
         title:     searchTitleInput.value.trim(),
+        slot:      searchSlot.value,
         epNo:      searchEpNo.value ? Number(searchEpNo.value) : null,
         airDate:   searchAirDate.value || '',
         feature:   searchFeature.value.trim(),
@@ -3048,7 +3062,7 @@
     }
 
     function hasAnyCriteria(c) {
-      return !!(c.artist || c.title || c.epNo !== null || c.airDate || c.feature || c.free || c.puySingle !== null || c.puyMulti.length > 0);
+      return !!(c.artist || c.title || c.slot || c.epNo !== null || c.airDate || c.feature || c.free || c.puySingle !== null || c.puyMulti.length > 0);
     }
 
     // ── 検索履歴（localStorage） ──
@@ -3069,6 +3083,7 @@
       if (c.free)      parts.push(c.free);
       if (c.artist)    parts.push(`歌手:${c.artist}`);
       if (c.title)     parts.push(`曲:${c.title}`);
+      if (c.slot)      parts.push(`曲の枠:${c.slot}`);
       if (c.feature)   parts.push(`特集:${c.feature}`);
       if (c.epNo !== null) parts.push(`#${c.epNo}`);
       if (c.airDate)   parts.push(c.airDate);
@@ -3079,7 +3094,7 @@
     function addHistory(c) {
       const label = describeCriteria(c);
       let list = loadHistory();
-      list = list.filter(item => item.label !== label);
+      list = list.filter(item => item.label !== label || (item.criteria?.slot || '') !== c.slot);
       list.unshift({ label, criteria: c });
       if (list.length > HISTORY_MAX) list = list.slice(0, HISTORY_MAX);
       saveHistory(list);
@@ -3108,6 +3123,7 @@
     function applyCriteria(c) {
       searchArtist.value = c.artist || '';
       searchTitleInput.value = c.title || '';
+      searchSlot.value = c.slot || '';
       searchEpNo.value = c.epNo !== null ? c.epNo : '';
       searchAirDate.value = c.airDate || '';
       searchFeature.value = c.feature || '';
@@ -3221,6 +3237,16 @@
       if (!c) return [];
       const tracks = ep.tracks || [];
       const { artistTerms, titleTerm, freeTerm, freeArtistTerms } = c._compiled;
+      if (c.slot) {
+        const freeMatchesFeature = freeTerm && searchNormalize(ep.special_feature).includes(freeTerm);
+        return tracks.filter(t =>
+          t.note === c.slot &&
+          (artistTerms.length === 0 || artistMatchesSearchTerms(t.artist, artistTerms)) &&
+          (!titleTerm || resolveTrackTitleSearchTerm(t, titleTerm)) &&
+          (!freeTerm || freeMatchesFeature || resolveTrackTitleSearchTerm(t, freeTerm) ||
+            artistMatchesSearchTerms(t.artist, freeArtistTerms))
+        );
+      }
       return tracks.filter(t => {
         if (artistTerms.length > 0 && artistMatchesSearchTerms(t.artist, artistTerms)) return true;
         if (titleTerm && resolveTrackTitleSearchTerm(t, titleTerm)) return true;
@@ -3239,6 +3265,7 @@
     searchClearBtn.addEventListener('click', () => {
       searchArtist.value = '';
       searchTitleInput.value = '';
+      searchSlot.value = '';
       searchEpNo.value = '';
       searchAirDate.value = '';
       searchFeature.value = '';
