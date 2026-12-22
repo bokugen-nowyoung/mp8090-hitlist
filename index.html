@@ -428,13 +428,32 @@
       position: relative;
       line-height: 0;
     }
+    /* バナーに印刷された顔の範囲だけ、用紙と同じ位置に罫線を引く。 */
+    .banner-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      clip-path: polygon(75% 42%, 99% 42%, 99% 91.8%, 71.6% 91.8%, 71.6% 58.8%, 75% 48%);
+      background:
+        linear-gradient(#a7b698 0 0) center 41.4% / 100% .32% no-repeat,
+        linear-gradient(#a7b698 0 0) center 50% / 100% .32% no-repeat,
+        linear-gradient(#a7b698 0 0) center 59.8% / 100% .32% no-repeat,
+        linear-gradient(#a7b698 0 0) center 66.6% / 100% .32% no-repeat,
+        linear-gradient(#a7b698 0 0) center 74% / 100% .32% no-repeat,
+        linear-gradient(#a7b698 0 0) center 80.8% / 100% .32% no-repeat,
+        linear-gradient(#a7b698 0 0) center 88.1% / 100% .32% no-repeat,
+        #fff5da;
+    }
     .bokugen-icon-link {
       position: absolute;
-      /* 円アイコン部分に重ねる（画像に対する割合指定） */
-      left: 73.2%;
-      top: 44%;
-      width: 23%;
-      height: 43.8%;
+      /* 元画像の円（直径296px）を右下基準で80%表示 */
+      right: 3%;
+      bottom: 10%;
+      width: 19.7333%;
+      aspect-ratio: 1;
+      background: url("images/ogp.jpg") 95.13% 81.14% / 405.405% auto no-repeat;
+      box-shadow: 2px 3px 7px #38291c66;
       border-radius: 50%;
       cursor: pointer;
       z-index: 2;
