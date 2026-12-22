@@ -47,6 +47,75 @@
       .top-grid { grid-template-columns: 1fr; }
     }
 
+    /* メディア掲載情報 */
+    .press { margin: 1.5rem auto 1.25rem; }
+    .press h2 {
+      color: var(--accent-cyan);
+      font-size: 1.2rem;
+      margin-bottom: 1.6rem;
+    }
+    .press-clipping {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.7rem 1.5rem 1.35rem;
+      color: #31291f;
+      background: repeating-linear-gradient(0deg, #49331904 0 1px, transparent 1px 4px), #fffdf4;
+      border: 1px solid #d6cbb4;
+      box-shadow: 1px 4px 9px #3925131c;
+    }
+    .press-clipping + .press-clipping { margin-top: 2rem; }
+    .press-clipping::before {
+      content: "";
+      position: absolute;
+      top: -0.65rem;
+      left: 50%;
+      width: 7rem;
+      height: 1.35rem;
+      transform: translateX(-50%) rotate(-4deg);
+      background: repeating-linear-gradient(120deg, #ffffff38 0 3px, transparent 3px 8px), #e7bf60aa;
+    }
+    .press-source {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 3px double currentColor;
+      font-size: 0.88rem;
+    }
+    .press-source time { font-size: 0.8rem; }
+    .press-clipping h3 {
+      margin-top: 0.65rem;
+      font: bold 1.15rem/1.65 "Yu Mincho", "Hiragino Mincho ProN", serif;
+    }
+    .press-links { display: grid; gap: 0.55rem; }
+    .press-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--r-sm);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .press-aera { background: #C8102E; }
+    .press-aera:hover { background: #A00D25; }
+    .press-x { background: #000; }
+    .press-x:hover { background: #333; }
+    .press-links a:hover, .press-links a:focus-visible { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .press-clipping { grid-template-columns: 1fr; padding: 1.5rem 1rem 1rem; }
+      .press-clipping h3 { font-size: 1.05rem; }
+    }
+
     /* Card base */
     .top-card {
       background: #fff;
@@ -229,11 +298,12 @@
     }
 
     /* radiko表示変更のお知らせ */
+    .press,
     .radiko-update {
       max-width: 960px;
-      margin: 0.8rem auto 0;
       padding: 0 1rem;
     }
+    .radiko-update { margin: 0.8rem auto 0; }
     .radiko-update-inner {
       background: linear-gradient(135deg, var(--gold-bg) 0%, #fff 58%, #fff0f7 100%);
       border: 1px solid var(--accent-cyan-xl);
@@ -550,6 +620,28 @@
         <div><span class="freq-num">FM 88.1</span> MHz（日立・つくば）</div>
       </div>
     </div>
+  </section>
+
+  <section class="press" aria-labelledby="press-heading">
+    <h2 id="press-heading"><span aria-hidden="true">📰</span> メディア掲載情報</h2>
+    <article class="press-clipping">
+      <div>
+        <p class="press-source">
+          <strong>AERA DIGITAL（アエラデジタル）</strong>
+          <time datetime="2026-12-22">2026年12月22日掲載</time>
+        </p>
+        <h3>「極上のマンネリ」に毎週400通のリクエスト　80～90年代の曲をフルで流すFMラジオに50代が集う</h3>
+      </div>
+      <div class="press-links">
+        <a class="press-aera" href="https://dot.asahi.com/articles/-/300278?page=1" target="_blank" rel="noopener noreferrer">記事を読む ↗</a>
+        <a class="press-x" href="https://x.com/tecchannowyoung/status/2135196671491600445" target="_blank" rel="noopener noreferrer" aria-label="石井哲也さんの投稿（X）">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.9 2H22l-7.1 8.1L23.2 22h-6.5l-5.1-7.3L5.2 22H2l8.1-9.2L2.1 2h6.7l4.7 6.5L18.9 2ZM17.8 20h1.8L7.7 3.9h-2L17.8 20Z" fill-rule="evenodd"/>
+          </svg>
+          石井哲也さんの投稿 ↗
+        </a>
+      </div>
+    </article>
   </section>
 
   <!-- radiko表示変更のお知らせ -->
