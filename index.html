@@ -602,26 +602,6 @@
     </span>
   </div>
 
-  <!-- 番組を聴く（radiko導線） -->
-  <section class="listen-cta" aria-label="番組を聴く方法">
-    <div class="listen-cta-inner">
-      <div class="listen-cta-text">
-        <p class="listen-cta-schedule">毎週火曜 22:00〜24:00 生放送</p>
-        <p class="listen-cta-lead">番組を聴くには</p>
-      </div>
-      <a class="listen-cta-btn" href="https://radiko.jp/#!/live/IBS"
-         target="_blank" rel="noopener noreferrer">
-        <span aria-hidden="true">▶</span>&nbsp;radikoで聴く<span class="listen-cta-btn-note">（関東1都6県 無料）</span>
-      </a>
-      <p class="listen-cta-btn-note-ext">（関東1都6県 無料）</p>
-      <div class="listen-cta-freq">
-        <div class="listen-cta-station">LuckyFM 茨城放送</div>
-        <div><span class="freq-num">FM 94.6</span> MHz（水戸）</div>
-        <div><span class="freq-num">FM 88.1</span> MHz（日立・つくば）</div>
-      </div>
-    </div>
-  </section>
-
   <section class="press" aria-labelledby="press-heading">
     <h2 id="press-heading"><span aria-hidden="true">📰</span> メディア掲載情報</h2>
     <article class="press-clipping">
@@ -642,6 +622,26 @@
         </a>
       </div>
     </article>
+  </section>
+
+  <!-- 番組を聴く（radiko導線） -->
+  <section class="listen-cta" aria-label="番組を聴く方法">
+    <div class="listen-cta-inner">
+      <div class="listen-cta-text">
+        <p class="listen-cta-schedule">毎週火曜 22:00〜24:00 生放送</p>
+        <p class="listen-cta-lead">番組を聴くには</p>
+      </div>
+      <a class="listen-cta-btn" href="https://radiko.jp/#!/live/IBS"
+         target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">▶</span>&nbsp;radikoで聴く<span class="listen-cta-btn-note">（関東1都6県 無料）</span>
+      </a>
+      <p class="listen-cta-btn-note-ext">（関東1都6県 無料）</p>
+      <div class="listen-cta-freq">
+        <div class="listen-cta-station">LuckyFM 茨城放送</div>
+        <div><span class="freq-num">FM 94.6</span> MHz（水戸）</div>
+        <div><span class="freq-num">FM 88.1</span> MHz（日立・つくば）</div>
+      </div>
+    </div>
   </section>
 
   <!-- radiko表示変更のお知らせ -->
@@ -776,7 +776,7 @@
   //   ep    : クリックで開く回番号（数値）。リンク不要なら null
   //   url   : クリックで開くページURL（例 'gallery.html'）。指定時は ep より優先。使わないなら省略
   const MANUAL_NOTICES = [
-    { text: '🎵 年間ランキング該当曲のデータを順次入力中！', ep: null },
+    { text: '🎉 mp8090がAERA DIGITALで紹介されました！', url: 'https://dot.asahi.com/articles/-/300278?page=1' },
     { text: '放送300回記念📻️ ナウヤン同盟の部屋へようこそ！', ep: null },
     // 例: { text: '工藤静香特集の回はこちら', ep: 109 },
   ];
@@ -801,6 +801,10 @@
         // 任意ページへのリンク（例: 資料室 gallery.html）。最新回のような明滅・▶は付けない。
         el = document.createElement('a');
         el.href = n.url;
+        if (el.origin !== location.origin) {
+          el.target = '_blank';
+          el.rel = 'noopener noreferrer';
+        }
         el.className = 'notice-item';
       } else if (n.ep != null) {
         el = document.createElement('a');
