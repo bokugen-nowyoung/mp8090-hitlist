@@ -24,9 +24,10 @@
   <meta property="og:url" content="https://bokugen-nowyoung.github.io/mp8090-hitlist/">
   <meta property="og:site_name" content="ナウヤン同盟の部屋">
   <meta property="og:locale" content="ja_JP">
-  <meta property="og:image" content="https://bokugen-nowyoung.github.io/mp8090-hitlist/images/ogp.jpg">
+  <meta property="og:image" content="https://bokugen-nowyoung.github.io/mp8090-hitlist/images/ogp-bokugen-80.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://bokugen-nowyoung.github.io/mp8090-hitlist/images/ogp-bokugen-80.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -428,32 +429,13 @@
       position: relative;
       line-height: 0;
     }
-    /* バナーに印刷された顔の範囲だけ、用紙と同じ位置に罫線を引く。 */
-    .banner-wrap::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      clip-path: polygon(75% 42%, 99% 42%, 99% 91.8%, 71.6% 91.8%, 71.6% 58.8%, 75% 48%);
-      background:
-        linear-gradient(#a7b698 0 0) center 41.4% / 100% .32% no-repeat,
-        linear-gradient(#a7b698 0 0) center 50% / 100% .32% no-repeat,
-        linear-gradient(#a7b698 0 0) center 59.8% / 100% .32% no-repeat,
-        linear-gradient(#a7b698 0 0) center 66.6% / 100% .32% no-repeat,
-        linear-gradient(#a7b698 0 0) center 74% / 100% .32% no-repeat,
-        linear-gradient(#a7b698 0 0) center 80.8% / 100% .32% no-repeat,
-        linear-gradient(#a7b698 0 0) center 88.1% / 100% .32% no-repeat,
-        #fff5da;
-    }
     .bokugen-icon-link {
       position: absolute;
-      /* 元画像の円（直径296px）を右下基準で80%表示 */
+      /* バナー内の縮小済みイラストにリンクを重ねる */
       right: 3%;
       bottom: 10%;
       width: 19.7333%;
       aspect-ratio: 1;
-      background: url("images/ogp.jpg") 95.13% 81.14% / 405.405% auto no-repeat;
-      box-shadow: 2px 3px 7px #38291c66;
       border-radius: 50%;
       cursor: pointer;
       z-index: 2;
@@ -606,7 +588,7 @@
   <header class="site-header-banner">
     <h1 class="visually-hidden">ナウヤン同盟の部屋 - LuckyFM「Music Pick Up 80's & 90's」石井哲也アナウンサー公認・ファンサイト #mp8090</h1>
     <div class="banner-wrap">
-      <img src="images/ogp.jpg" alt="ナウヤン同盟の部屋 - LuckyFM「Music Pick Up 80's & 90's」ファンサイト #mp8090" class="banner-img">
+      <img src="images/ogp-bokugen-80.jpg" alt="ナウヤン同盟の部屋 - LuckyFM「Music Pick Up 80's & 90's」ファンサイト #mp8090" class="banner-img">
       <a href="https://x.com/franz_gogo" target="_blank" rel="noopener noreferrer"
          class="bokugen-icon-link" aria-label="制作者ぼくげんのXアカウントへ"></a>
     </div>
