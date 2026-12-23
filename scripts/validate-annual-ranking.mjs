@@ -1488,7 +1488,15 @@ const approvedYearOverrideGroups = [
   ['おどるポンポコリン', 'B.B.クィーンズ', 1990, '1位', [[1, 10], [66, 2], [112, 3], [182, 1]]],
   ['おどるポンポコリン', 'B.B.クィーンズ', 1991, '34位', [[222, 12]]],
   ['CAN YOU CELEBRATE?', '安室奈美恵', 1997, '1位', [[3, 11], [62, 21], [220, 18], [288, 16]]],
-  ['CAN YOU CELEBRATE？', '安室奈美恵', 1998, '55位', [[154, 14]]]
+  ['CAN YOU CELEBRATE？', '安室奈美恵', 1998, '55位', [[154, 14]]],
+  ['春よ、来い', '松任谷由実', 1994, '47位', [[172, 16], [284, 3]]],
+  ['春よ、来い', '松任谷由実', 1995, '49位', [[32, 11], [76, 11], [184, 17]]],
+  ['世界中の誰よりきっと', '中山美穂 & WANDS', 1992, '37位', [[164, 10]]],
+  ['世界中の誰よりきっと', '中山美穂＆WANDS', 1992, '37位', [[210, 2], [290, 17]]],
+  ['世界中の誰よりきっと', '中山美穂&WANDS', 1993, '10位', [[5, 2]]],
+  ['世界中の誰よりきっと', '中山美穂＆WANDS', 1993, '10位', [[84, 14]]],
+  ['シングル・アゲイン', '竹内まりや', 1989, '22位', [[109, 19], [299, 18]]],
+  ['シングル・アゲイン', '竹内まりや', 1990, '50位', [[42, 21], [128, 18], [202, 9]]]
 ];
 const preApprovedYearOverridesRuntime = compileRankingRuntime({ includeApprovedAliases: true });
 const approvedYearOverrideResults = new Map();
@@ -1505,7 +1513,7 @@ for (const [title, artist, year, text, rows] of approvedYearOverrideGroups) {
     approvedYearOverrideResults.set(label, text);
   }
 }
-assert(approvedYearOverrideResults.size === 55, 'expected 55 approved year override rows');
+assert(approvedYearOverrideResults.size === 70, 'expected 70 approved year override rows');
 
 let yumingSearchAliasRankingComparisonCount = 0;
 for (const episode of episodes) {
@@ -1612,13 +1620,13 @@ for (const episode of episodes) {
 
 assert(episodes.reduce((sum, episode) => sum + episode.tracks.length, 0) === 5602,
   'unexpected Set Up List track count');
-assert(JSON.stringify(beforeTotals) === JSON.stringify({ regular: 3317, confirm: 276, rankout: 1699, foreign: 310 }),
+assert(JSON.stringify(beforeTotals) === JSON.stringify({ regular: 3332, confirm: 261, rankout: 1699, foreign: 310 }),
   `unexpected pre-alias totals: ${JSON.stringify(beforeTotals)}`);
-assert(JSON.stringify(preYokohamaGinbaeTotals) === JSON.stringify({ regular: 3510, confirm: 276, rankout: 1506, foreign: 310 }),
+assert(JSON.stringify(preYokohamaGinbaeTotals) === JSON.stringify({ regular: 3525, confirm: 261, rankout: 1506, foreign: 310 }),
   `unexpected pre-横浜銀蝿 totals: ${JSON.stringify(preYokohamaGinbaeTotals)}`);
-assert(JSON.stringify(preLuckyChanceTotals) === JSON.stringify({ regular: 3510, confirm: 276, rankout: 1506, foreign: 310 }),
+assert(JSON.stringify(preLuckyChanceTotals) === JSON.stringify({ regular: 3525, confirm: 261, rankout: 1506, foreign: 310 }),
   `unexpected pre-Lucky Chance alias totals: ${JSON.stringify(preLuckyChanceTotals)}`);
-assert(JSON.stringify(afterTotals) === JSON.stringify({ regular: 3513, confirm: 276, rankout: 1503, foreign: 310 }),
+assert(JSON.stringify(afterTotals) === JSON.stringify({ regular: 3528, confirm: 261, rankout: 1503, foreign: 310 }),
   `unexpected post-alias totals: ${JSON.stringify(afterTotals)}`);
 assert(afterRuntime.ANNUAL_RANKING_TRACK_ALIAS_GROUPS.length === 76,
   `unexpected approved alias destination count: ${afterRuntime.ANNUAL_RANKING_TRACK_ALIAS_GROUPS.length}`);
@@ -1722,7 +1730,7 @@ for (const [title, artist, rankingTitle, rankingArtist] of episode303RankingAlia
     === afterRuntime.annualRankingTrackKey(rankingTitle, rankingArtist),
   `#303 alias is missing or has an unexpected ranking destination: ${title} / ${artist}`);
 }
-assert(afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.size === 68,
+assert(afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.size === 83,
   `unexpected year override count: ${afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.size}`);
 
 const luckyChancePositiveCases = [
@@ -1843,7 +1851,11 @@ const unapprovedYearOverrideRows = [
   [118, 18, 'CAN YOU CELEBRATE?', '安室奈美恵'],
   [274, 16, 'CAN YOU CELEBRATE?', '安室奈美恵'],
   [242, 10, 'おどるポンポコリン', 'B.B.クィーンズ'],
-  [290, 11, 'おどるポンポコリン', 'B.B.クィーンズ']
+  [290, 11, 'おどるポンポコリン', 'B.B.クィーンズ'],
+  [58, 16, '春よ、来い', '松任谷由実'],
+  [129, 13, '春よ、来い', '松任谷由実'],
+  [222, 17, '世界中の誰よりきっと', '中山美穂＆WANDS'],
+  [218, 12, 'シングル・アゲイン', '竹内まりや']
 ];
 for (const [episodeNo, trackNo, title, artist] of unapprovedYearOverrideRows) {
   const { episode, track } = findTrack(episodeNo, trackNo);
@@ -2030,8 +2042,8 @@ console.log('[OK] Yuming annual search alias: both names=13 entries; 1980s=6; 19
 console.log('[OK] REBECCA Set Up List alias: artist/free both spellings=15 episodes/19 tracks; #106 No.17 included; source spellings=19/0');
 console.log('[OK] REBECCA annual search alias: both spellings=6 entries; 1980s=5; 1990s=1; source spellings=5/1; 5,583 rankings unchanged');
 console.log('[OK] BLACK BISCUITS aliases: Set Up artist/free=8 episodes/8 tracks, annual artist=4 entries, Timing title/free=8 and 7 tracks, annual song=1 entry; six ranking changes only');
-console.log('[OK] totals: regular=3513, confirm=276, rankout=1503, foreign=310');
-console.log('[OK] nine songs: 55 approved year overrides display ranks; all other rows unchanged');
+console.log('[OK] totals: regular=3528, confirm=261, rankout=1503, foreign=310');
+console.log('[OK] twelve songs: 70 approved year overrides display ranks; all other rows unchanged');
 console.log('[OK] #309 metadata/tracks=19; 12 ranked; feature search includes both I FEEL COKE recordings');
 console.log('[OK] #302 metadata/tracks=17; 12 ranked; 4 episode-specific year overrides');
 console.log('[OK] #303 metadata/tracks=17; PUY 1988 tracks=285; two episode-specific aliases; #45 ranking unchanged');
@@ -2041,7 +2053,7 @@ console.log('[OK] #312 metadata/tracks=17; PUY 1998 tracks=285; image references
 console.log('[OK] #307 metadata/tracks=18; PUY 1987 tracks=302');
 console.log('[OK] required positives=98; untouched groups=7; negative cases=9');
 console.log('[OK] Lucky Chance positives=3; negative groups=7; non-target C-C-B tracks=15');
-console.log('[OK] episode-specific year overrides=68; #302, #306, #307 and #317 ranking checks passed; #317 バラクーダ alias isolated');
+console.log('[OK] episode-specific year overrides=83; #302, #306, #307 and #317 ranking checks passed; #317 バラクーダ alias isolated');
 console.log('[OK] existing ranking result changes=0');
 console.log('[OK] debut tracks=2611; 横浜銀蝿 and ルビーの指環 debut states verified');
 console.log('[OK] pending display=確認中; placement/touch/hover/focus/click/outside/Escape verified');
