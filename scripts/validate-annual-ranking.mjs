@@ -401,6 +401,37 @@ const displayRuntime = compileAnnualRankingDisplayRuntime();
 const appSearchRuntime = compileAppSearchRuntime();
 const rankingSearchIndex = appSearchRuntime.buildRankingSearchIndex(rankingData);
 
+const episode309ExpectedTracks = [
+  [1, 'スローモーション', '中森明菜', null, '―'],
+  [2, 'SUMMER TOUR', 'RCサクセション', null, '58位'],
+  [3, '小麦色のマーメイド', '松田聖子', null, '15位'],
+  [4, 'NINJIN娘', '田原俊彦', null, '28位'],
+  [5, '夏をあきらめて', '研ナオコ', null, '74位'],
+  [6, '匂艶 THE NIGHT CLUB', 'サザンオールスターズ', null, '40位'],
+  [7, 'バスクリン・ビーチ', '河合夕子', null, '―'],
+  [8, '堕ちた天使（Centerfold）', 'J・ガイルズ・バンド（The J.Geils Band）', '洋楽枠', '―'],
+  [9, 'DESIRE', 'もんた＆ブラザーズ', null, '36位'],
+  [10, 'シルエット・ロマンス', '大橋純子', null, '18位'],
+  [11, 'BOY MEETS GIRL', 'TRF', '特集枠', '1994年 9位'],
+  [12, 'Sing a Song', '松山千春', '特集枠', '1983年 61位'],
+  [13, 'YES MY LOVE', '矢沢永吉', '特集枠', '31位'],
+  [14, 'I FEEL COKE', '井上大輔', '特集枠（聴き比べ）', '―'],
+  [15, 'I FEEL COKE', '佐藤竹善', '特集枠（聴き比べ）', '―'],
+  [16, '夏色のナンシー', '早見優', '特集枠', '1983年 40位'],
+  [17, '唇をかみしめて', '吉田拓郎', null, '―'],
+  [18, '花ぬすびと', '明日香', null, '1983年 74位'],
+  [19, '言葉にできない', 'オフコース', null, '―']
+];
+const episode309Matches = episodes.filter(episode => episode.episode_no === 309);
+assert(episode309Matches.length === 1, '#309 must occur exactly once');
+const [episode309] = episode309Matches;
+assert(episode309.puy_year === 1982 && episode309.air_date === '2026-08-25'
+  && episode309.special_feature === 'CMソング特集～コカ・コーラ編～'
+  && episode309.image_file === '1982.309.png' && !Object.hasOwn(episode309, 'status'),
+  '#309 metadata or completed status is unexpected');
+assert(JSON.stringify(episode309.tracks) === JSON.stringify(
+  episode309ExpectedTracks.map(([no, title, artist, note]) => ({ no, title, artist, note }))
+), '#309 tracks do not exactly match the approved 19 tracks');
 const episode302ExpectedTracks = [
   [1, '夏の日の1993', 'class', null, '15位'],
   [2, '真夏の夜の夢', '松任谷由実', null, '8位'],
@@ -597,9 +628,9 @@ assert(episodes.filter(episode => episode.puy_year === 1987)
 assert(episodes.filter(episode => episode.puy_year === 1996)
   .reduce((sum, episode) => sum + episode.tracks.length, 0) === 281,
   'unexpected PUY 1996 track count');
-assert(episodes.filter(episode => episode.image_file).length === 268,
+assert(episodes.filter(episode => episode.image_file).length === 269,
   'unexpected episode image reference count');
-assert(episodes.filter(episode => episode.status === 'preparing').length === 10,
+assert(episodes.filter(episode => episode.status === 'preparing').length === 9,
   'unexpected preparing episode count');
 
 function countEpisodeSearchMatches(runtime, field, rawQuery) {
@@ -1253,7 +1284,7 @@ assert(expectedRebeccaRankingRecords.filter(([, , , artist]) => artist.includes(
 const debutTrackCount = episodes.reduce((sum, episode) => sum + (episode.tracks || []).filter(
   track => debutRuntime.isDebutTrack(episode, track)
 ).length, 0);
-assert(debutTrackCount === 2606,
+assert(debutTrackCount === 2611,
   `unexpected debut track count: ${debutTrackCount}`);
 for (const [episodeNo, trackNo, expected] of [
   [14, 5, true],
@@ -1491,7 +1522,7 @@ for (const episode of episodes) {
     yumingSearchAliasRankingComparisonCount += 1;
   }
 }
-assert(yumingSearchAliasRankingComparisonCount === 5583,
+assert(yumingSearchAliasRankingComparisonCount === 5602,
   `unexpected Yuming annual ranking comparison count: ${yumingSearchAliasRankingComparisonCount}`);
 
 assert(preRebeccaSearchAliasRuntime.ANNUAL_RANKING_ARTIST_ALIAS_GROUPS.filter(group =>
@@ -1515,7 +1546,7 @@ for (const episode of episodes) {
     rebeccaSearchAliasRankingComparisonCount += 1;
   }
 }
-assert(rebeccaSearchAliasRankingComparisonCount === 5583,
+assert(rebeccaSearchAliasRankingComparisonCount === 5602,
   `unexpected REBECCA annual ranking comparison count: ${rebeccaSearchAliasRankingComparisonCount}`);
 
 const beforeTotals = { regular: 0, confirm: 0, rankout: 0, foreign: 0 };
@@ -1579,15 +1610,15 @@ for (const episode of episodes) {
   }
 }
 
-assert(episodes.reduce((sum, episode) => sum + episode.tracks.length, 0) === 5583,
+assert(episodes.reduce((sum, episode) => sum + episode.tracks.length, 0) === 5602,
   'unexpected Set Up List track count');
-assert(JSON.stringify(beforeTotals) === JSON.stringify({ regular: 3305, confirm: 276, rankout: 1693, foreign: 309 }),
+assert(JSON.stringify(beforeTotals) === JSON.stringify({ regular: 3317, confirm: 276, rankout: 1699, foreign: 310 }),
   `unexpected pre-alias totals: ${JSON.stringify(beforeTotals)}`);
-assert(JSON.stringify(preYokohamaGinbaeTotals) === JSON.stringify({ regular: 3498, confirm: 276, rankout: 1500, foreign: 309 }),
+assert(JSON.stringify(preYokohamaGinbaeTotals) === JSON.stringify({ regular: 3510, confirm: 276, rankout: 1506, foreign: 310 }),
   `unexpected pre-横浜銀蝿 totals: ${JSON.stringify(preYokohamaGinbaeTotals)}`);
-assert(JSON.stringify(preLuckyChanceTotals) === JSON.stringify({ regular: 3498, confirm: 276, rankout: 1500, foreign: 309 }),
+assert(JSON.stringify(preLuckyChanceTotals) === JSON.stringify({ regular: 3510, confirm: 276, rankout: 1506, foreign: 310 }),
   `unexpected pre-Lucky Chance alias totals: ${JSON.stringify(preLuckyChanceTotals)}`);
-assert(JSON.stringify(afterTotals) === JSON.stringify({ regular: 3501, confirm: 276, rankout: 1497, foreign: 309 }),
+assert(JSON.stringify(afterTotals) === JSON.stringify({ regular: 3513, confirm: 276, rankout: 1503, foreign: 310 }),
   `unexpected post-alias totals: ${JSON.stringify(afterTotals)}`);
 assert(afterRuntime.ANNUAL_RANKING_TRACK_ALIAS_GROUPS.length === 76,
   `unexpected approved alias destination count: ${afterRuntime.ANNUAL_RANKING_TRACK_ALIAS_GROUPS.length}`);
@@ -1673,8 +1704,11 @@ assert(afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.get(episode306DiamondsOv
 const episode317WindOverrideKey = afterRuntime.annualRankingTrackYearOverrideKey(317, '風は秋色', '松田聖子');
 assert(afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.get(episode317WindOverrideKey) === 1980,
   '#317 風は秋色 override must be limited to #317 and 1980');
+const feature309 = afterRuntime.compileSearchCriteria({ slot: '特集枠', artist: '', title: '', free: '' });
+assert(afterRuntime.getMatchingTracks(episode309, feature309).map(track => track.no).join(',') === '11,12,13,14,15,16',
+  '#309 feature search must include both I FEEL COKE recordings');
 const episode317BaracudaAliasKey = afterRuntime.annualRankingTrackYearOverrideKey(317, '日本全国酒飲み音頭', 'バラクーダ');
-assert(afterRuntime.ANNUAL_RANKING_EPISODE_TRACK_ALIAS_DESTINATIONS.size === 3
+assert(afterRuntime.ANNUAL_RANKING_EPISODE_TRACK_ALIAS_DESTINATIONS.size === 5
   && afterRuntime.ANNUAL_RANKING_EPISODE_TRACK_ALIAS_DESTINATIONS.get(episode317BaracudaAliasKey)
     === afterRuntime.annualRankingTrackKey('日本全国酒飲み音頭', 'バラクーダー'),
   '#317 バラクーダ alias must point only to the approved canonical ranking track');
@@ -1688,7 +1722,7 @@ for (const [title, artist, rankingTitle, rankingArtist] of episode303RankingAlia
     === afterRuntime.annualRankingTrackKey(rankingTitle, rankingArtist),
   `#303 alias is missing or has an unexpected ranking destination: ${title} / ${artist}`);
 }
-assert(afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.size === 67,
+assert(afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.size === 68,
   `unexpected year override count: ${afterRuntime.ANNUAL_RANKING_TRACK_YEAR_OVERRIDES.size}`);
 
 const luckyChancePositiveCases = [
@@ -1759,6 +1793,7 @@ const positiveCases = [
   [297, 16, '16位'],
   [297, 17, '17位'],
   [297, 18, '86位'],
+  ...episode309ExpectedTracks.map(([trackNo, , , , expected]) => [309, trackNo, expected]),
   ...episode302ExpectedTracks.map(([trackNo, , , , expected]) => [302, trackNo, expected]),
   ...episode303ExpectedTracks.map(([trackNo, , , , expected]) => [303, trackNo, expected]),
   ...episode306ExpectedTracks.map(([trackNo, , , , expected]) => [306, trackNo, expected]),
@@ -1995,18 +2030,19 @@ console.log('[OK] Yuming annual search alias: both names=13 entries; 1980s=6; 19
 console.log('[OK] REBECCA Set Up List alias: artist/free both spellings=15 episodes/19 tracks; #106 No.17 included; source spellings=19/0');
 console.log('[OK] REBECCA annual search alias: both spellings=6 entries; 1980s=5; 1990s=1; source spellings=5/1; 5,583 rankings unchanged');
 console.log('[OK] BLACK BISCUITS aliases: Set Up artist/free=8 episodes/8 tracks, annual artist=4 entries, Timing title/free=8 and 7 tracks, annual song=1 entry; six ranking changes only');
-console.log('[OK] totals: regular=3501, confirm=276, rankout=1497, foreign=309');
+console.log('[OK] totals: regular=3513, confirm=276, rankout=1503, foreign=310');
 console.log('[OK] nine songs: 55 approved year overrides display ranks; all other rows unchanged');
+console.log('[OK] #309 metadata/tracks=19; 12 ranked; feature search includes both I FEEL COKE recordings');
 console.log('[OK] #302 metadata/tracks=17; 12 ranked; 4 episode-specific year overrides');
 console.log('[OK] #303 metadata/tracks=17; PUY 1988 tracks=285; two episode-specific aliases; #45 ranking unchanged');
 console.log('[OK] #306 metadata/tracks=17; PUY 1996 tracks=281; Diamonds override isolated');
 console.log('[OK] #317 metadata/tracks=18; PUY 1980 tracks=311; #316 absent');
-console.log('[OK] #312 metadata/tracks=17; PUY 1998 tracks=285; image references=268; preparing=10');
+console.log('[OK] #312 metadata/tracks=17; PUY 1998 tracks=285; image references=269; preparing=9');
 console.log('[OK] #307 metadata/tracks=18; PUY 1987 tracks=302');
 console.log('[OK] required positives=98; untouched groups=7; negative cases=9');
 console.log('[OK] Lucky Chance positives=3; negative groups=7; non-target C-C-B tracks=15');
-console.log('[OK] episode-specific year overrides=67; #302, #306, #307 and #317 ranking checks passed; #317 バラクーダ alias isolated');
+console.log('[OK] episode-specific year overrides=68; #302, #306, #307 and #317 ranking checks passed; #317 バラクーダ alias isolated');
 console.log('[OK] existing ranking result changes=0');
-console.log('[OK] debut tracks=2606; 横浜銀蝿 and ルビーの指環 debut states verified');
+console.log('[OK] debut tracks=2611; 横浜銀蝿 and ルビーの指環 debut states verified');
 console.log('[OK] pending display=確認中; placement/touch/hover/focus/click/outside/Escape verified');
 console.log('\nResult: PASS (failures=0)');
